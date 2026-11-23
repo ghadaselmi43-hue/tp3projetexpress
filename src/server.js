@@ -163,6 +163,12 @@ import donneurRoutes from "./routes/donneur.routes.js";
 import { errorHandler } from "./middlewares/errorHandler.js";
 import donRoutes from "./routes/don.routes.js";
 import authRoutes from "./routes/auth.routes.js";
+import swaggerUi from "swagger-ui-express";
+import swaggerSpec from "./config/swagger.js";
+
+// Configuration des routes et middlewares existants...
+
+
 
 const app = express();
 
@@ -189,3 +195,8 @@ app.use(errorHandler);
 app.listen(PORT, () => {
     console.log(`Serveur démarré sur http://localhost:${PORT}`);
 });
+app.use(
+    "/api-docs",
+    swaggerUi.serve,
+    swaggerUi.setup(swaggerSpec)
+);

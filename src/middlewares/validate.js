@@ -12,7 +12,9 @@ export function validate(schema, source) {
             });
         }
 
-        req[source] = result.data;
+        if (source === "body") {
+            Object.assign(req.body, result.data);
+        }
 
         next();
     };

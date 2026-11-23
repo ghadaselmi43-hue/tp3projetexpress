@@ -125,6 +125,66 @@ voici le token
 
 
 
+. Quelle est la différence entre Swagger et OpenAPI ?
+
+    OpenAPI est une norme qui permet de décrire une API REST.
+
+    Swagger est un ensemble d'outils qui permet de créer, visualiser et tester cette documentation.
+
+2. Quel est le rôle de swagger-jsdoc ?
+
+Il permet de générer automatiquement une documentation OpenAPI à partir des commentaires JSDoc dans le code JavaScript.
+3. Quel est le rôle de swagger-ui-express ?
+
+Il permet d'afficher la documentation Swagger dans un navigateur et de tester les endpoints de l'API.
+4. À quoi sert la propriété requestBody ?
+
+Elle permet de décrire les données envoyées dans le corps d'une requête HTTP, par exemple lors d'une création avec POST.
+5. Quelle est la différence entre un paramètre path et un paramètre query ?
+
+    Path : fait partie de l'URL. Exemple : /api/donors/5.
+
+    Query : permet de transmettre des informations après ?. Exemple : /api/donors?bloodGroup=A+.
+
+6. Quel est le rôle de components.schemas ?
+
+Il permet de définir des schémas réutilisables pour les données de l'API, comme Donor, CreateDonor et LoginRequest.
+7. Pourquoi utilise-t-on $ref ?
+
+Pour réutiliser un schéma déjà défini sans répéter le même code.
+
+
+
+8. À quoi sert securitySchemes ?
+
+Il permet de définir les méthodes d'authentification de l'API, comme JWT avec Bearer Token.
+9. Pourquoi la déclaration JWT dans Swagger ne remplace-t-elle pas le middleware d'authentification Express ?
+
+Parce que Swagger sert uniquement à documenter et tester l'authentification. Le middleware Express vérifie réellement le token et protège les routes.
+10. Pourquoi faut-il documenter les erreurs HTTP ?
+
+Pour informer les utilisateurs de l'API des problèmes possibles et comprendre les réponses, comme :
+
+    400 : mauvaise requête.
+
+    401 : non authentifié.
+
+    403 : accès interdit.
+
+    404 : ressource introuvable.
+
+    500 : erreur serveur.
+
+11. Quelle est la différence entre une documentation générée automatiquement à partir des annotations et une documentation écrite manuellement ?
+
+    Automatique : générée à partir des commentaires présents dans le code.
+
+    Manuelle : écrite directement dans un fichier de documentation.
+
+12. Pourquoi faut-il maintenir la documentation à jour avec le code ?
+
+Pour éviter les différences entre la documentation et le fonctionnement réel de l'API, et faciliter le travail des développeurs.
+
 
 
 
